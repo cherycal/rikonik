@@ -13,6 +13,7 @@ app.use((req, res, next) => {
     console.log(
         `[HTTP REQUEST] ${new Date().toISOString()} ` +
         `IP: ${req.ip} ` +
+        `X-Forwarded-For: ${req.get('x-forwarded-for') || 'none'} ` +
         `Method: ${req.method} ` +
         `URL: ${req.originalUrl} ` +
         `User-Agent: ${req.get('user-agent') || 'unknown'}`
@@ -20,6 +21,7 @@ app.use((req, res, next) => {
 
     next();
 });
+
 
 app.use(cors({
     origin: [
