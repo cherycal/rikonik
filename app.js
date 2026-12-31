@@ -6,6 +6,21 @@ const cors = require("cors");
 
 const app = express();
 
+// Log incoming HTTP requests
+app.set('trust proxy', 1);
+
+app.use((req, res, next) => {
+    console.log(
+        `[HTTP REQUEST] ${new Date().toISOString()} ` +
+        `IP: ${req.ip} ` +
+        `Method: ${req.method} ` +
+        `URL: ${req.originalUrl} ` +
+        `User-Agent: ${req.get('user-agent') || 'unknown'}`
+    );
+
+    next();
+});
+
 app.use(cors({
     origin: [
         "https://www.rikonik.com",
